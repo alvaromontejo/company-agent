@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "company-agent"
+version = "0.5.0"
+description = "Motor jerárquico por ticks con ERP SQLite y auditoría"
+requires-python = ">=3.11"
+dependencies = ["jsonschema>=4.21,<5", "referencing>=0.28.4"]
+
+[project.optional-dependencies]
+test = ["pytest>=8,<10"]
+
+[project.scripts]
+company-agent = "company_agent.cli.main:main"
+
+[tool.setuptools.package-data]
+"company_agent.db" = ["schema.sql"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
